@@ -1,26 +1,222 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ka-black: #070707;
+  --ka-charcoal: #111111;
+  --ka-surface: #1a1612;
+  --ka-elevated: #241e18;
+  --ka-border: rgba(212, 175, 55, 0.22);
+  --ka-gold: #d4af37;
+  --ka-gold-bright: #f0d78c;
+  --ka-gold-deep: #9a7b1a;
+  --ka-red: #c41e3a;
+  --ka-red-bright: #e63950;
+  --ka-cream: #f3ebe0;
+  --ka-muted: #b8a99a;
+  --background: var(--ka-black);
+  --foreground: var(--ka-cream);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ka-black: var(--ka-black);
+  --color-ka-charcoal: var(--ka-charcoal);
+  --color-ka-surface: var(--ka-surface);
+  --color-ka-elevated: var(--ka-elevated);
+  --color-ka-border: var(--ka-border);
+  --color-ka-gold: var(--ka-gold);
+  --color-ka-gold-bright: var(--ka-gold-bright);
+  --color-ka-gold-deep: var(--ka-gold-deep);
+  --color-ka-red: var(--ka-red);
+  --color-ka-red-bright: var(--ka-red-bright);
+  --color-ka-cream: var(--ka-cream);
+  --color-ka-muted: var(--ka-muted);
+  --font-display: var(--font-cinzel);
+  --font-sans: var(--font-outfit);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ka-black);
+  color: var(--ka-cream);
+  font-family: var(--font-outfit), "Segoe UI", sans-serif;
+  min-height: 100%;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--ka-gold) 40%, transparent);
+  color: var(--ka-cream);
+}
+
+.font-display {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.gold-text {
+  background: linear-gradient(
+    135deg,
+    var(--ka-gold-bright) 0%,
+    var(--ka-gold) 45%,
+    var(--ka-gold-deep) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-border {
+  border: 1px solid var(--ka-border);
+}
+
+.hero-atmosphere {
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      rgba(196, 30, 58, 0.28) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse 70% 50% at 80% 40%,
+      rgba(212, 175, 55, 0.12) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse 60% 40% at 15% 70%,
+      rgba(212, 175, 55, 0.08) 0%,
+      transparent 45%
+    ),
+    linear-gradient(180deg, #0c0a08 0%, #070707 55%, #0a0806 100%);
+}
+
+.section-glow {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(26, 22, 18, 0.9) 0%,
+      rgba(7, 7, 7, 1) 100%
+    );
+}
+
+.prose-guide {
+  text-align: left;
+}
+
+.prose-guide h2 {
+  font-family: var(--font-cinzel), Georgia, serif;
+  color: var(--ka-gold-bright);
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+.prose-guide h3 {
+  font-family: var(--font-cinzel), Georgia, serif;
+  color: var(--ka-cream);
+  font-size: 1.15rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.prose-guide p {
+  color: var(--ka-muted);
+  line-height: 1.75;
+  margin-bottom: 1rem;
+}
+
+.prose-guide strong {
+  color: var(--ka-cream);
+  font-weight: 600;
+}
+
+.prose-guide ol,
+.prose-guide ul {
+  color: var(--ka-muted);
+  padding-left: 1.25rem;
+  margin-bottom: 1.25rem;
+  line-height: 1.7;
+}
+
+.prose-guide li {
+  margin-bottom: 0.45rem;
+}
+
+.prose-guide a {
+  color: var(--ka-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.prose-guide a:hover {
+  color: var(--ka-gold-bright);
+}
+
+.cta-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: shimmer 3.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.7s ease-out both;
+}
+
+.animate-fade-up-delay {
+  animation: fade-up 0.7s ease-out 0.15s both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fade-up 0.7s ease-out 0.3s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cta-shimmer::after,
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-fade-up-delay-2 {
+    animation: none;
+  }
 }
